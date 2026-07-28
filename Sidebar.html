@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+  <base target="_top">
+
+  <style>
+
+    body{
+
+      font-family:Arial,sans-serif;
+
+      margin:20px;
+
+      background:#f7f7f7;
+
+    }
+
+    h2{
+
+      color:#1F4E78;
+
+      margin-bottom:25px;
+
+    }
+
+    button{
+
+      width:100%;
+
+      margin-bottom:12px;
+
+      padding:12px;
+
+      border:none;
+
+      border-radius:8px;
+
+      cursor:pointer;
+
+      background:#1F4E78;
+
+      color:white;
+
+      font-size:14px;
+
+    }
+
+    button:hover{
+
+      background:#173b5b;
+
+    }
+
+    .footer{
+
+      margin-top:25px;
+
+      font-size:11px;
+
+      color:#888;
+
+      text-align:center;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<h2>🎥 Sistema de Escalas</h2>
+
+<button onclick="gerarPainel()">
+📋 Gerar Painel
+</button>
+
+<button onclick="historico()">
+📅 Gerar Histórico
+</button>
+
+<button onclick="alert('Em desenvolvimento')">
+👥 Equipe
+</button>
+
+<button onclick="alert('Em desenvolvimento')">
+📱 WhatsApp
+</button>
+
+<button onclick="alert('Versão 4.0')">
+ℹ Sobre
+</button>
+
+<div class="footer">
+
+Sistema de Escalas<br>
+
+Versão 4.0
+
+</div>
+
+<script>
+
+function gerarPainel(){
+
+google.script.run.gerarPainel();
+
+}
+
+function historico(){
+
+google.script.run.gerarHistorico8();
+
+}
+
+</script>
+
+</body>
+
+</html>

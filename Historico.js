@@ -36,11 +36,24 @@ function gerarHistorico(quantidade = 8) {
 
   const escalas = gerarEscalasFuturas(quantidade);
 
+  // Validação das escalas
+  if (!Array.isArray(escalas) || escalas.length === 0) {
+
+    SpreadsheetApp.getUi().alert(
+      "Nenhuma escala futura pôde ser gerada."
+    );
+
+    aba.autoResizeColumns(1, 4);
+
+    return;
+
+  }
+
   const linhas = [];
 
-  escalas.forEach(function(escala) {
+  escalas.forEach(function (escala) {
 
-    escala.equipe.forEach(function(pessoa) {
+    escala.equipe.forEach(function (pessoa) {
 
       linhas.push([
 

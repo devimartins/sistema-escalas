@@ -10,12 +10,26 @@
  */
 function abrirSidebar() {
 
-  const html = HtmlService
-    .createHtmlOutputFromFile("Sidebar")
-    .setTitle("🎥 Sistema de Escalas");
+  try {
 
-  SpreadsheetApp
-    .getUi()
-    .showSidebar(html);
+    const html = HtmlService
+      .createHtmlOutputFromFile("Sidebar")
+      .setTitle("🎥 Sistema de Escalas");
+
+    SpreadsheetApp
+      .getUi()
+      .showSidebar(html);
+
+  } catch (erro) {
+
+    Logger.log(erro);
+
+    SpreadsheetApp
+      .getUi()
+      .alert(
+        "Não foi possível abrir o painel lateral.\n\nVerifique se o arquivo 'Sidebar.html' existe no projeto."
+      );
+
+  }
 
 }

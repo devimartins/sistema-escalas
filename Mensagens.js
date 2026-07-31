@@ -47,11 +47,15 @@ function gerarMensagemGrupo() {
 
   const equipe = obterEquipeDaSemana();
 
+  if (!Array.isArray(equipe) || equipe.length === 0) {
+    return "Nenhuma equipe foi encontrada para a próxima escala.";
+  }
+
   const data = formatarData(
     obterProximoDomingo()
   );
 
-  let linhas = [];
+  const linhas = [];
 
   linhas.push(`🎥 *${CONFIG.TITULOS.ESCALA}*`);
   linhas.push("");
@@ -68,7 +72,6 @@ function gerarMensagemGrupo() {
     );
 
     linhas.push(`👤 ${pessoa.nome}`);
-
     linhas.push("");
 
   });
@@ -92,7 +95,13 @@ function gerarMensagensIndividuais() {
 
   const equipe = obterEquipeDaSemana();
 
+  if (!Array.isArray(equipe) || equipe.length === 0) {
+    return [];
+  }
+
   return equipe.map(function (pessoa) {
+
+    const mensagem = gerarMensagemIndividual(pessoa);
 
     return {
 
@@ -102,11 +111,11 @@ function gerarMensagensIndividuais() {
 
       funcao: pessoa.funcao,
 
-      mensagem: gerarMensagemIndividual(pessoa),
+      mensagem,
 
       link: criarLinkWhatsApp(
         pessoa.telefone,
-        gerarMensagemIndividual(pessoa)
+        mensagem
       )
 
     };

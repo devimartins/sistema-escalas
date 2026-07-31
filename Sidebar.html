@@ -1,66 +1,69 @@
 <!DOCTYPE html>
 <html>
+
 <head>
 
   <base target="_top">
 
   <style>
 
-    body{
+    body {
 
-      font-family:Arial,sans-serif;
+      font-family: Arial, sans-serif;
 
-      margin:20px;
+      margin: 20px;
 
-      background:#f7f7f7;
-
-    }
-
-    h2{
-
-      color:#1F4E78;
-
-      margin-bottom:25px;
+      background: #f7f7f7;
 
     }
 
-    button{
+    h2 {
 
-      width:100%;
+      color: #1F4E78;
 
-      margin-bottom:12px;
-
-      padding:12px;
-
-      border:none;
-
-      border-radius:8px;
-
-      cursor:pointer;
-
-      background:#1F4E78;
-
-      color:white;
-
-      font-size:14px;
+      margin-bottom: 25px;
 
     }
 
-    button:hover{
+    button {
 
-      background:#173b5b;
+      width: 100%;
+
+      margin-bottom: 12px;
+
+      padding: 12px;
+
+      border: none;
+
+      border-radius: 8px;
+
+      cursor: pointer;
+
+      background: #1F4E78;
+
+      color: white;
+
+      font-size: 14px;
+
+      transition: background .2s;
 
     }
 
-    .footer{
+    button:hover {
 
-      margin-top:25px;
+      background: #173b5b;
 
-      font-size:11px;
+    }
 
-      color:#888;
+    .footer {
 
-      text-align:center;
+      margin-top: 25px;
+
+      font-size: 11px;
+
+      color: #888;
+
+      text-align: center;
 
     }
 
@@ -70,51 +73,69 @@
 
 <body>
 
-<h2>🎥 Sistema de Escalas</h2>
+  <h2>🎥 Sistema de Escalas</h2>
 
-<button onclick="gerarPainel()">
-📋 Gerar Painel
-</button>
+  <button onclick="gerarPainel()">
+    📋 Gerar Painel
+  </button>
 
-<button onclick="historico()">
-📅 Gerar Histórico
-</button>
+  <button onclick="historico()">
+    📅 Gerar Histórico
+  </button>
 
-<button onclick="alert('Em desenvolvimento')">
-👥 Equipe
-</button>
+  <button onclick="alert('Em desenvolvimento')">
+    👥 Equipe
+  </button>
 
-<button onclick="alert('Em desenvolvimento')">
-📱 WhatsApp
-</button>
+  <button onclick="alert('Em desenvolvimento')">
+    📱 WhatsApp
+  </button>
 
-<button onclick="alert('Versão 4.0')">
-ℹ Sobre
-</button>
+  <button onclick="alert('Versão 4.0')">
+    ℹ Sobre
+  </button>
 
-<div class="footer">
+  <div class="footer">
 
-Sistema de Escalas<br>
+    Sistema de Escalas<br>
+    Versão 4.0
 
-Versão 4.0
+  </div>
 
-</div>
+  <script>
 
-<script>
+    function mostrarErro(erro) {
 
-function gerarPainel(){
+      alert(
+        "Ocorreu um erro.\n\n" +
+        (erro && erro.message ? erro.message : erro)
+      );
 
-google.script.run.gerarPainel();
+    }
 
-}
+    function gerarPainel() {
 
-function historico(){
+      google.script.run
+        .withSuccessHandler(function () {
+          alert("Painel gerado com sucesso.");
+        })
+        .withFailureHandler(mostrarErro)
+        .gerarPainel();
 
-google.script.run.gerarHistorico8();
+    }
 
-}
+    function historico() {
 
-</script>
+      google.script.run
+        .withSuccessHandler(function () {
+          alert("Histórico gerado com sucesso.");
+        })
+        .withFailureHandler(mostrarErro)
+        .gerarHistorico8();
+
+    }
+
+  </script>
 
 </body>
 

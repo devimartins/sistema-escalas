@@ -17,6 +17,17 @@ function gerarPainel() {
 
   const equipe = obterEquipeDaSemana();
 
+  // Validação da equipe
+  if (!Array.isArray(equipe) || equipe.length === 0) {
+
+    SpreadsheetApp.getUi().alert(
+      "Nenhuma equipe foi encontrada para a próxima escala."
+    );
+
+    return;
+
+  }
+
   const data = formatarData(obterProximoDomingo());
 
   //----------------------------------------------------------
@@ -45,18 +56,24 @@ function gerarPainel() {
   // TABELA
   //----------------------------------------------------------
 
-  const tabela = equipe.map(pessoa => [
+  const tabela = equipe.map(function (pessoa) {
 
-    `${emojiFuncao(pessoa.funcao)} ${pessoa.funcao}`,
+    const mensagem = gerarMensagemIndividual(pessoa);
 
-    pessoa.nome,
+    return [
 
-    criarLinkWhatsApp(
-      pessoa.telefone,
-      gerarMensagemIndividual(pessoa)
-    )
+      `${emojiFuncao(pessoa.funcao)} ${pessoa.funcao}`,
 
-  ]);
+      pessoa.nome,
+
+      criarLinkWhatsApp(
+        pessoa.telefone,
+        mensagem
+      )
+
+    ];
+
+  });
 
   escreverTabela(
 
